@@ -11,8 +11,17 @@ enum Role {
   USER
   ADMIN
 }
-enum PaymentStatus { PENDING PAID FAILED CANCELLED }
-enum SubscriptionStatus { ACTIVE EXPIRED CANCELLED }
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
+enum SubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
 
 model User {
   id           String         @id @default(cuid())
