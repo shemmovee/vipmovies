@@ -3,10 +3,9 @@ services:
   - type: web
     name: shemflix
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install && npx prisma generate && npm run build
-    preDeployCommand: npx prisma db push
-    startCommand: npm start
+    startCommand: npx prisma db push && npm start
     envVars:
       - key: NODE_ENV
         value: production
@@ -31,6 +30,6 @@ services:
 
 databases:
   - name: shemflix-db
-    plan: basic-256mb
+    plan: free
     databaseName: shemflix
     user: shemflix
