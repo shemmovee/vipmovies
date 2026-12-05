@@ -7,7 +7,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role { USER ADMIN }
+enum Role {
+  USER
+  ADMIN
+}
 enum PaymentStatus { PENDING PAID FAILED CANCELLED }
 enum SubscriptionStatus { ACTIVE EXPIRED CANCELLED }
 
