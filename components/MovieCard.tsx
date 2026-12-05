@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function MovieCard({movie}:{movie:{slug:string,title:string,posterUrl:string,year?:number|null,genre:string,rating?:string|null}}){return <Link className="movie" href={`/movie/${movie.slug}`}><img src={movie.posterUrl} alt={movie.title}/><h3>{movie.title}</h3><small>{movie.year||'New'} · {movie.genre}{movie.rating?` · ★ ${movie.rating}`:''}</small></Link>}

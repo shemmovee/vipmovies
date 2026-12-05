@@ -1,0 +1,8 @@
+export const demoMovies = [
+ {id:'m1',title:'The Last Horizon',slug:'the-last-horizon',year:2025,genre:'Adventure',rating:'8.8',synopsis:'A daring journey beyond the edge of the known world changes everything.',posterUrl:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700',backdropUrl:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1800',featured:true},
+ {id:'m2',title:'Midnight City',slug:'midnight-city',year:2024,genre:'Thriller',rating:'8.2',synopsis:'A city-wide mystery pulls one detective into a dangerous game.',posterUrl:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700',featured:false},
+ {id:'m3',title:'Beyond the Stars',slug:'beyond-the-stars',year:2025,genre:'Sci-Fi',rating:'9.1',synopsis:'A small crew discovers a signal that could change humanity.',posterUrl:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700',featured:false},
+ {id:'m4',title:'Silent Shadows',slug:'silent-shadows',year:2023,genre:'Drama',rating:'7.9',synopsis:'Two strangers face the secrets they have spent years hiding.',posterUrl:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700',featured:false},
+ {id:'m5',title:'Kingdom of Ash',slug:'kingdom-of-ash',year:2025,genre:'Fantasy',rating:'8.6',synopsis:'An ancient kingdom rises as a forgotten prophecy awakens.',posterUrl:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700',featured:false},
+ {id:'m6',title:'Ocean of Dreams',slug:'ocean-of-dreams',year:2024,genre:'Romance',rating:'8.0',synopsis:'A summer reunion leads to an unexpected second chance.',posterUrl:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700',featured:false}
+];

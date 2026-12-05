@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role { USER ADMIN }
+enum PaymentStatus { PENDING PAID FAILED CANCELLED }
+enum SubscriptionStatus { ACTIVE EXPIRED CANCELLED }
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         Role           @default(USER)
+  createdAt    DateTime       @default(now())
+  subscriptions Subscription[]
+  payments     Payment[]
+}
+
+model Movie {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  synopsis    String   @db.Text
+  posterUrl   String
+  backdropUrl String?
+  year        Int?
+  rating      String?
+  genre       String
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  streamUid   String?
+  createdAt   DateTime @default(now())
+}
+
+model Plan {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  description   String
+  priceCents    Int
+  currency      String         @default("USD")
+  interval      String         @default("month")
+  active        Boolean        @default(true)
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id        String             @id @default(cuid())
+  userId    String
+  planId    String
+  status    SubscriptionStatus @default(ACTIVE)
+  startsAt  DateTime           @default(now())
+  endsAt    DateTime
+  createdAt DateTime           @default(now())
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan      Plan               @relation(fields: [planId], references: [id])
+  payments  Payment[]
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  userId         String
+  subscriptionId String?
+  provider       String
+  providerTxnId  String?       @unique
+  amountCents    Int
+  currency       String
+  status         PaymentStatus @default(PENDING)
+  checkoutUrl    String?
+  createdAt      DateTime      @default(now())
+  paidAt         DateTime?
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
+}
