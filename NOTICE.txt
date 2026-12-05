@@ -1,0 +1,1 @@
+ShemFlix starter project. Demo movie metadata and remote sample images are placeholders. Replace with licensed content and assets before launch. Never upload copyrighted films without distribution permission.
