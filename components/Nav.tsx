@@ -12,12 +12,12 @@ export default async function Nav() {
         <Image
           src="/shem-movee-logo.png"
           alt="ShemMovee"
-          width={84}
-          height={84}
+          width={110}
+          height={110}
           priority
           style={{
-            width: '84px',
-            height: '84px',
+            width: '110px',
+            height: '110px',
             objectFit: 'contain',
             display: 'block'
           }}
