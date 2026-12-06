@@ -4,8 +4,8 @@
 
 /* ShemMovee Logo Fix */
 .nav {
-  min-height: 130px;
-  padding-top: 18px;
+  min-height: 125px;
+  padding-top: 25px;
   padding-bottom: 12px;
   overflow: visible;
 }
@@ -18,8 +18,8 @@
 }
 
 .nav .brand img {
-  width: 130px !important;
-  height: 130px !important;
+  width: 125px !important;
+  height: 125px !important;
   object-fit: contain;
   object-position: center;
   display: block;
